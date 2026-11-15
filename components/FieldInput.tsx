@@ -109,6 +109,19 @@ export function FieldInput({ type }: { type: "login" | "register" }) {
           <>
             <FieldGroup>
               <Field>
+                <FieldLabel htmlFor="email">Email</FieldLabel>
+                <Input id="email" placeholder="e.g. jasper@example.com" />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="phone">Phone No.</FieldLabel>
+                <div className="relative">
+                  <Input id="phone" placeholder="9xxxxxxxxx" className="pl-13" maxLength={10}/>
+                  <div className="absolute left-0 top-0 bottom-0 flex items-center px-2 border-r border-input">
+                      <p className="-mb-px">+63</p>
+                  </div>
+                </div>
+              </Field>
+              <Field>
                 <FieldLabel htmlFor="password">Password</FieldLabel>
                 <Input id="password" type="password" placeholder="••••••••" />
               </Field>
@@ -118,8 +131,6 @@ export function FieldInput({ type }: { type: "login" | "register" }) {
               </Field>
               <Field orientation="horizontal">
                 <Checkbox
-                  id="terms-checkbox-2"
-                  name="terms-checkbox-2"
                   checked={isChecked}
                   onCheckedChange={(status) => setIsChecked(status)}
                 />
