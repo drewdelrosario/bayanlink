@@ -1,6 +1,5 @@
 
-export default function Main() {
-
+export default function Announcments() {
   return (
     <>
       <section className="flex flex-col gap-4 w-full min-h-50">
@@ -20,6 +19,5 @@ export default function Main() {
         </div>
       </section>
     </>
-    
   )
 }

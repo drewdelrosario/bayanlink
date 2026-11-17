@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "picsum.photos",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -17,7 +25,7 @@ const nextConfig: NextConfig = {
   },
   devIndicators: false,
   allowedDevOrigins: ["192.168.8.35",
-    "10.41.223.36"
+    "10.68.179.36"
   ]
 };
 
