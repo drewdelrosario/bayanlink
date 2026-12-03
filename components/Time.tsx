@@ -40,7 +40,7 @@ export default function Time({ timestamp }: TimeType) {
 
     const interval = setInterval(() => {
       setCurrentDate(new Date())
-    }, 5000)
+    }, 60000)
 
     return () => clearInterval(interval);
   }, [])

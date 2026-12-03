@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
     },
   },
   devIndicators: false,
-  allowedDevOrigins: ["192.168.8.35",
+  allowedDevOrigins: ["192.168.8.33",
     "10.68.179.36"
   ]
 };
