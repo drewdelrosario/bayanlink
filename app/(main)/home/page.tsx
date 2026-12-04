@@ -1,27 +1,46 @@
-import Header from "@/components/header";
+"use client"
+
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ThumbsUp, ThumbsDown, Share2, Ellipsis } from "lucide-react";
 import Time from "@/components/Time";
-import { Post } from "@/app/api/posts/route"
+import { createClient } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
+import { Post } from "@/types/post.type";
+import { mapPost } from "@/lib/supabase/mapper";
 
-type PostsResponse = {
-    posts: Post[];
-};
 
-export default async function Home() {
-  "use cache";
+export default function Home() {
+  // "use cache";
+
+  const [ posts, setPosts ] = useState<Post[]>([])
+
+  const supabase = createClient()
+
+  useEffect(() => {
+    async function getPosts() {
+      const { data, error } = await supabase.from("posts").select("*")
+
+      if (error) {
+        alert("iror buseng");
+
+        setPosts([]);
+        return;
+      }
+
+      setPosts(mapPost(data))
+    }
+
+    getPosts()
+  },[])
+
   
-  const apiUrl = process.env.API_URL;
-
-  const res: PostsResponse = await (await fetch(`${apiUrl}/api/posts`)).json();
-  const posts: Post[] = res.posts
 
   return (
     <>
       <section className="flex flex-col gap-3 w-full min-h-50">
         {posts.map((post) => (
-          <div key={post.imagePath} className="w-full min-h-40 pt-2 flex flex-col space-y-2 border-t border-input">
+          <div key={post.id} className="w-full min-h-40 pt-2 flex flex-col space-y-2 border-t border-input">
             <div className={"flex px-3 py-1 items-start gap-3"}>
               <Avatar>
                 <AvatarImage src={post.pfpPath}/>
@@ -70,6 +89,7 @@ export default async function Home() {
           </div>
         ))}
       </section>
+
     </>
     
   )
