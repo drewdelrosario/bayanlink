@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import { Post } from "@/types/post.type"
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ThumbsUp, ThumbsDown, Share2, Ellipsis, Inbox } from "lucide-react";
+import { ThumbsUp, ThumbsDown, Share2, Ellipsis, Inbox, Bubbles, Cloud, MessageCircle } from "lucide-react";
 import Time from "@/components/Time";
 
 
@@ -58,14 +58,16 @@ export default function Posts({ initialPosts }: { initialPosts: Post[] }) {
             {[
               {
                 icon: <ThumbsUp size={22}/>,
-                counter: <p>{post.likes}</p>
+                counter: post.likes > 0 ? <p>{post.likes}</p> : null
               }
               ,
               {
-                icon: <ThumbsDown size={22}/>,
+                icon: <MessageCircle size={22}/>,
+                counter: post.comments > 0 ? <p>{post.comments}</p> : null
               },
               {
                 icon: <Share2 size={22}/>,
+                counter: post.shares > 0 ? <p>{post.shares}</p> : null
               },
             ].map((obj, index) => (
               <button key={index} className="w-full sm:rounded-sm gap-2 flex justify-center items-center h-full hover:cursor-pointer hover:bg-black/5">

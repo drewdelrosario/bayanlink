@@ -8,7 +8,8 @@ export type Post = {
   imagePath?: string,
   description: string, 
   likes: number,
-  dislikes: number
+  comments: number,
+  shares: number
 }
 
 export type RawPosts = {
@@ -20,5 +21,6 @@ export type RawPosts = {
   image_path?: string,
   description: string, 
   likes: number,
-  dislikes: number
+  comments: number,
+  shares: number
 }[]
