@@ -19,7 +19,7 @@ export default function Header() {
   ]
 
   return (
-    <header className="z-1000! bg-background h-14 w-full fixed top-0 left-0 border-b border-input flex items-center px-2 overflow-hidden justify-between">
+    <header className="z-1000! bg-background h-14 w-full fixed top-0 left-0 border-b border-input flex items-center px-2 sm:px-4 overflow-hidden justify-between">
       <Link href={"/"}>
         <Image
           src={"BayanLink.svg"}

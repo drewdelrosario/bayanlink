@@ -14,7 +14,7 @@ export default function Posts({ initialPosts }: { initialPosts: Post[] }) {
   return (
     <>
       {posts.map((post) => (
-        <div key={post.id} className="w-full min-h-40 pt-2 flex flex-col space-y-2 bg-card sm:px-4 sm:rounded-xl">
+        <div key={post.id} className="w-full min-h-40 pt-2 flex flex-col space-y-2 bg-card sm:px-4 lg:px-6 sm:rounded-xl md:transition-[padding] md:duration-500 md:ease-in">
           <div className={"flex px-3 sm:px-0 py-1 items-start gap-3"}>
             <Avatar>
               <AvatarImage src={post.pfpPath}/>
@@ -48,7 +48,9 @@ export default function Posts({ initialPosts }: { initialPosts: Post[] }) {
           )}
 
           <div className="px-2 sm:px-0">
-            <h2 className="font-bold">{post.title}</h2>
+            {post.title && (
+              <h2 className="font-bold">{post.title}</h2>
+            )}
             <p className="text-justify">{post.description}</p>
           </div>
 
@@ -56,12 +58,11 @@ export default function Posts({ initialPosts }: { initialPosts: Post[] }) {
             {[
               {
                 icon: <ThumbsUp size={22}/>,
-                counter: <p>{post.likes}</p>,
+                counter: <p>{post.likes}</p>
               }
               ,
               {
                 icon: <ThumbsDown size={22}/>,
-                counter: <p>{post.dislikes}</p>,
               },
               {
                 icon: <Share2 size={22}/>,
