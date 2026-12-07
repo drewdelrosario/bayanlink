@@ -17,7 +17,7 @@ export type RawPosts = {
   title: string,
   created_at: string,
   pfp_path: string,
-  image_path: string,
+  image_path?: string,
   description: string, 
   likes: number,
   dislikes: number

@@ -5,7 +5,7 @@ export default function MainLayout({children} : { children : React.ReactNode}) {
   return (
     <>
       <Header />
-      <main className="mt-16 pb-10">
+      <main className="pt-16 pb-10 flex flex-col items-center w-full bg-input">
         {children}
       </main>
       
